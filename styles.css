@@ -1,0 +1,268 @@
+/*==============================================================
+// CSS COMPLETO: TEMA FORJA (NEGRO, ROJO LAVA, NARANJA/DORADO)
+// CON CENTRADO Y object-fit: contain VERIFICADO
+//==============================================================*/
+
+/* PALETA DE COLORES Y FUENTES */
+:root {
+    --color-black: #111;        /* Fondo Negro Profundo */
+    --color-lava: #C82333;      /* Rojo Lava (Acentos fuertes) */
+    --color-orange: #FF8C00;    /* Naranja Brillante (Resalte) */
+    --color-gold: #FFD700;      /* Dorado (Brillo) */
+    --color-text-light: #E0E0E0; /* Gris Ceniza (Texto Cuerpo) */
+    
+    --font-title: 'Bebas Neue', sans-serif;
+    --font-body: 'Lato', sans-serif;
+}
+
+body {
+    background-color: var(--color-black);
+    color: var(--color-text-light);
+    font-family: var(--font-body);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* --------------------------------------------------
+// 1. CABECERA Y NAVEGACIÓN
+// --------------------------------------------------*/
+
+.fire-header {
+    background-color: var(--color-black);
+    padding: 30px 20px;
+    text-align: center;
+    border-bottom: 5px solid var(--color-lava);
+    box-shadow: 0 5px 25px rgba(255, 140, 0, 0.7); /* Brillo Naranja */
+}
+
+.header-title-fire {
+    font-family: var(--font-title);
+    font-size: 4em;
+    color: var(--color-gold);
+    margin: 0;
+    letter-spacing: 5px;
+    text-shadow: 0 0 10px var(--color-orange);
+}
+
+.header-motto-fire {
+    font-size: 1.1em;
+    font-weight: 700;
+    color: var(--color-orange);
+    margin: 0 0 5px;
+}
+
+.fire-nav-bar {
+    background-color: #222;
+    display: flex;
+    justify-content: center;
+    padding: 10px 0;
+    border-bottom: 3px solid var(--color-orange);
+}
+
+.nav-link-fire {
+    color: var(--color-text-light);
+    text-decoration: none;
+    padding: 10px 20px;
+    margin: 0 5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-link-fire:hover {
+    color: var(--color-gold);
+    background-color: var(--color-lava);
+    border-bottom: 2px solid var(--color-gold);
+}
+
+/* --- PANEL DE LLAMAS (Frase) --- */
+
+.flame-panel {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+    background: linear-gradient(90deg, #111 0%, #333 50%, #111 100%); /* Efecto de lava base */
+    border: 3px solid var(--color-lava);
+    box-shadow: 0 0 15px var(--color-orange);
+    text-align: center;
+    border-radius: 5px;
+}
+
+.flame-text {
+    font-family: var(--font-title);
+    font-size: 2em;
+    color: var(--color-gold);
+    text-shadow: 1px 1px var(--color-lava), 0 0 5px var(--color-orange);
+    margin: 0;
+}
+
+
+/* --------------------------------------------------
+// 3. CUADRÍCULA DE CONTENIDO (NUEVA DISPOSICIÓN)
+// --------------------------------------------------*/
+
+.forge-content-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    /* Estructura asimétrica: 2 columnas, Historia a la izquierda, el resto apilado a la derecha */
+    display: grid;
+    grid-template-columns: 2fr 1fr; 
+    grid-template-rows: auto auto auto; 
+    grid-template-areas: 
+        "history mission"
+        "history carousel"
+        "history activities";
+    gap: 30px;
+    padding-top: 20px;
+}
+
+@media (max-width: 992px) {
+    .forge-content-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+            "history"
+            "mission"
+            "carousel"
+            "activities";
+    }
+}
+
+.forge-box {
+    background-color: #222;
+    padding: 30px;
+    border: 1px solid var(--color-gold);
+    border-left: 5px solid var(--color-lava); /* Énfasis lateral de lava */
+    border-radius: 0 10px 0 10px; /* Bordes asimétricos */
+    box-shadow: 0 0 10px rgba(255, 140, 0, 0.4); /* Sombra de calor */
+}
+
+.history-box-fire { 
+    grid-area: history; 
+    min-height: 700px;
+}
+.mission-box-fire { 
+    grid-area: mission; 
+}
+.carousel-container-fire { 
+    grid-area: carousel;
+    border: 3px solid var(--color-orange);
+    box-shadow: 0 0 12px var(--color-gold);
+    overflow: hidden;
+    min-height: 250px; /* Recuadro pequeño */
+    position: relative;
+    background-color: var(--color-black);
+}
+.activities-box-fire { 
+    grid-area: activities; 
+}
+
+.box-title-fire {
+    font-family: var(--font-title);
+    font-size: 2em;
+    color: var(--color-gold);
+    border-bottom: 2px solid var(--color-orange);
+    padding-bottom: 8px;
+    margin-top: 0;
+    text-shadow: 1px 1px var(--color-lava);
+}
+
+.divider-fire {
+    border: 0;
+    height: 1px;
+    background-color: var(--color-lava);
+    margin-bottom: 15px;
+}
+
+.highlight-fire {
+    color: var(--color-orange);
+    font-weight: 700;
+}
+
+.academic-list-fire {
+    list-style: none;
+    padding-left: 0;
+}
+
+.academic-list-fire li {
+    margin-bottom: 10px;
+    padding-left: 10px;
+    border-left: 3px solid var(--color-orange);
+}
+
+/* --------------------------------------------------
+// 4. CARRUSEL (3 imágenes, contenedor, ajuste)
+// --------------------------------------------------*/
+
+.carousel-container-fire {
+    /* AJUSTE VERIFICADO: Centrado para object-fit: contain */
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+}
+
+.carousel-track-fire {
+    display: flex;
+    transition: transform 0.6s ease-in-out;
+    height: 100%;
+    width: 100%;
+}
+
+.slide-frame-fire {
+    min-width: 100%;
+    width: 100%;
+    height: 100%;
+    /* AJUSTE VERIFICADO: contain para no hacer zoom */
+    object-fit: contain; 
+    display: block;
+    filter: saturate(1.2); 
+}
+
+
+/* --------------------------------------------------
+// 5. CONTACTO Y FOOTER
+// --------------------------------------------------*/
+
+.contact-info-fire {
+    max-width: 1200px;
+    margin: 40px auto 20px;
+    text-align: center;
+    padding: 20px;
+    border-top: 2px solid var(--color-gold);
+}
+
+.contact-data-fire {
+    color: var(--color-gold);
+    font-size: 1.8em;
+    font-family: var(--font-title);
+    text-shadow: 0 0 5px var(--color-orange);
+}
+
+.site-footer-fire {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 15px 0;
+    color: #666;
+    border-top: 1px dashed var(--color-lava);
+    font-size: 0.8em;
+}
+
+.go-top-btn-fire {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--color-lava);
+    color: var(--color-text-light);
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 1.5em;
+    box-shadow: 0 0 10px var(--color-gold);
+    transition: background-color 0.3s;
+}
+
+.go-top-btn-fire:hover {
+    background-color: var(--color-orange);
+}
